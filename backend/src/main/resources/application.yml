@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: doorslot-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/doorslot}
+    username: ${DB_USERNAME:doorslot}
+    password: ${DB_PASSWORD:doorslot_local}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: doorslot-api
+
+logging:
+  level:
+    root: INFO
+    com.doorslot: INFO
