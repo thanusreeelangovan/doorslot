@@ -18,12 +18,14 @@ DoorSlot is a society-focused parcel receiving and scheduled doorstep-delivery p
 - `frontend/` React application
 - `.github/workflows/` automated build and test pipelines
 - `docker-compose.yml` local PostgreSQL
+- `docs/production-readiness.md` release and operations checklist
 
 ## Local development
 
 ### Requirements
 
 - Java 21
+- Maven 3.9+
 - Node.js 22+
 - Docker Desktop or Docker Engine with Compose
 
@@ -37,10 +39,8 @@ docker compose up -d db
 
 ```bash
 cd backend
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
-
-On Windows PowerShell use `.`mvnw.cmd spring-boot:run`.
 
 The health endpoint is available at `http://localhost:8080/api/v1/health`.
 
@@ -56,10 +56,10 @@ The Vite development server runs at `http://localhost:5173`.
 
 ## Quality gates
 
-Pull requests run backend tests, frontend checks and a dependency vulnerability scan. Deployment workflows will be added when staging and production environments have been provisioned.
+Pull requests run backend tests, frontend type checks, frontend tests, production builds and a dependency vulnerability audit. The initial suite is deliberately small; feature-specific unit, integration, authorization, smoke and regression tests are added with each workflow.
 
 ## Important
 
 DoorSlot is a scheduling and custody-management tool. It does not claim partnerships with courier companies unless an integration is formally established. Demo data and simulated notifications must be clearly identified as such.
 
-Never commit secrets. Copy `backend/.env.example` and `frontend/.env.example` for local configuration.
+Never commit secrets. Copy `backend/.env.example` and `frontend/.env.example` for local configuration. Use deployment-provider secret stores for staging and production.
