@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f5f7f3"/>
+  <circle cx="1030" cy="95" r="220" fill="#e2eee3"/>
+  <circle cx="1080" cy="560" r="170" fill="#e8efe8"/>
+  <text x="100" y="150" fill="#43865f" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="7">PARCELS, ON YOUR SCHEDULE</text>
+  <text x="95" y="300" fill="#17221d" font-family="Arial, sans-serif" font-size="94" font-weight="700">Your parcel.</text>
+  <text x="95" y="410" fill="#17221d" font-family="Arial, sans-serif" font-size="94" font-weight="700">Your time.</text>
+  <text x="95" y="520" fill="#43865f" font-family="Arial, sans-serif" font-size="94" font-weight="700">Your doorstep.</text>
+  <rect x="930" y="260" width="150" height="160" rx="18" fill="#43865f"/>
+  <path d="M950 330 1005 285l55 45v70h-40v-48h-30v48h-40z" fill="#fff"/>
+</svg>
