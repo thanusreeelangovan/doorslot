@@ -49,9 +49,10 @@ CREATE TABLE parcels (
     recipient_name VARCHAR(120) NOT NULL,
     status VARCHAR(32) NOT NULL CHECK (status IN ('RECEIVED', 'READY_FOR_DELIVERY', 'OUT_FOR_DELIVERY', 'DELIVERED', 'ON_HOLD', 'RETURNED')),
     received_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    registered_by UUID NOT NULL REFERENCES user_accounts(id),
+    registered_by UUID NOT NULL,
     notes VARCHAR(500),
     CONSTRAINT fk_parcel_apartment_society FOREIGN KEY (apartment_id, society_id) REFERENCES apartments(id, society_id),
+    CONSTRAINT fk_parcel_registrar_society FOREIGN KEY (registered_by, society_id) REFERENCES user_accounts(id, society_id),
     CONSTRAINT uk_parcel_id_society UNIQUE (id, society_id)
 );
 
