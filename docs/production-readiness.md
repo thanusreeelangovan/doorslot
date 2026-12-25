@@ -14,6 +14,11 @@ This is the release checklist. A checked item must be backed by a working implem
 - [x] Environment variable templates; no credentials committed
 - [x] Initial dependency vulnerability audit step in CI
 - [ ] Verify the first CI run and fix any failures
+- [x] Define initial society, apartment, user, parcel, slot, booking and custody-event entities
+- [x] Add Flyway-managed PostgreSQL schema and tenant-consistency constraints
+- [x] Add repository layer and pessimistic locking query for delivery-slot reservation
+- [x] Implement transactional delivery booking service with resident/apartment ownership checks
+- [x] Add unit tests for slot capacity and delivery booking rules
 
 ## Before public beta
 - [ ] Replace temporary HTTP Basic authentication with JWT-based authentication and refresh-token rotation
