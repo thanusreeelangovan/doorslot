@@ -1,0 +1,49 @@
+name: DoorSlot CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run backend tests
+        working-directory: backend
+        run: mvn --batch-mode verify
+      - name: Dependency vulnerability audit
+        working-directory: backend
+        run: mvn --batch-mode org.owasp:dependency-check-maven:12.1.0:check -DfailBuildOnCVSS=7
+
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm install
+      - name: Typecheck
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Run tests
+        working-directory: frontend
+        run: npm test
+      - name: Build production assets
+        working-directory: frontend
+        run: npm run build
