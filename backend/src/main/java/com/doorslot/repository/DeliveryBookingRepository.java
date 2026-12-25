@@ -10,4 +10,5 @@ import java.util.UUID;
 public interface DeliveryBookingRepository extends JpaRepository<DeliveryBooking, UUID> {
     List<DeliveryBooking> findAllBySocietyIdAndResidentIdOrderByCreatedAtDesc(UUID societyId, UUID residentId);
     List<DeliveryBooking> findAllBySlotIdAndStatus(UUID slotId, BookingStatus status);
+    boolean existsByParcelIdAndStatus(UUID parcelId, BookingStatus status);
 }

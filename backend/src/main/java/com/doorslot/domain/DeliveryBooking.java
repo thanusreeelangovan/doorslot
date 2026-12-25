@@ -13,30 +13,32 @@ public class DeliveryBooking {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
     @Column(name = "society_id", nullable = false)
     private UUID societyId;
-
     @Column(name = "parcel_id", nullable = false)
     private UUID parcelId;
-
     @Column(name = "slot_id", nullable = false)
     private UUID slotId;
-
     @Column(name = "resident_id", nullable = false)
     private UUID residentId;
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
     private BookingStatus status = BookingStatus.CONFIRMED;
-
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
-
     @Column(name = "cancelled_at")
     private Instant cancelledAt;
 
     protected DeliveryBooking() {}
+
+    public static DeliveryBooking confirmed(UUID societyId, UUID parcelId, UUID slotId, UUID residentId) {
+        DeliveryBooking booking = new DeliveryBooking();
+        booking.societyId = societyId;
+        booking.parcelId = parcelId;
+        booking.slotId = slotId;
+        booking.residentId = residentId;
+        return booking;
+    }
 
     public UUID getId() { return id; }
     public UUID getSocietyId() { return societyId; }
